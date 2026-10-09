@@ -1,0 +1,3 @@
+# Ignorar todos os ficheiros de sessão PHP
+sess_*
+*.sess

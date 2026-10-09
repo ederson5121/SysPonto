@@ -1,0 +1,432 @@
+/* ╔══════════════════════════════════════════════════════════════╗
+    assets/css/addons.css — Estilos das Funcionalidades Adicionadas
+    SysPonto v3 — NÃO MODIFICA admin.css nem funcionario.css
+    Inclui: Notificações admin, estilos da secção "Sobre"
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* ══════════════════════════════════════════════════════════════
+   SISTEMA DE NOTIFICAÇÕES — TOPBAR ADMIN
+   ══════════════════════════════════════════════════════════════ */
+
+/* Wrapper do sino */
+.notif-wrap {
+  position: relative;
+}
+
+/* Badge de contagem (vermelho sobre o sino) */
+.notif-badge {
+  position: absolute;
+  top: 2px; right: 2px;
+  min-width: 16px; height: 16px;
+  background: var(--red, #f25a5a);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  pointer-events: none;
+  line-height: 1;
+  border: 2px solid var(--bg2, #161922);
+  animation: notif-pop .25s ease;
+}
+
+@keyframes notif-pop {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Animação sino ao receber nova notificação */
+.notif-btn.has-new .fa-bell {
+  animation: bell-shake .5s ease;
+}
+
+@keyframes bell-shake {
+  0%,100% { transform: rotate(0deg); }
+  20%      { transform: rotate(-20deg); }
+  40%      { transform: rotate(20deg); }
+  60%      { transform: rotate(-10deg); }
+  80%      { transform: rotate(10deg); }
+}
+
+/* Dropdown */
+.notif-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 340px;
+  max-height: 420px;
+  background: var(--bg2, #161922);
+  border: 1px solid var(--border, #2a3045);
+  border-radius: var(--r-md, 12px);
+  box-shadow: var(--shadow-md, 0 4px 20px rgba(0,0,0,.4));
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.notif-dropdown.open {
+  display: flex;
+  animation: notif-slide-in .18s ease;
+}
+
+@keyframes notif-slide-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Header do dropdown */
+.notif-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border, #2a3045);
+  background: var(--bg3, #1e2230);
+  flex-shrink: 0;
+}
+
+.notif-hd-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text1, #e8ecf5);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.notif-hd-title i {
+  color: var(--amber, #f5a623);
+}
+
+.notif-marcar-todas {
+  font-size: 11px;
+  color: var(--accent, #4f8ef7);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border, #2a3045);
+  background: var(--bg4, #252b3b);
+  transition: background .15s;
+}
+
+.notif-marcar-todas:hover {
+  background: var(--bg2, #161922);
+}
+
+/* Lista de notificações */
+.notif-list {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 310px;
+  scrollbar-width: thin;
+}
+
+/* Item de notificação */
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border, #2a3045);
+  cursor: pointer;
+  transition: background .12s;
+  position: relative;
+}
+
+.notif-item:last-child {
+  border-bottom: none;
+}
+
+.notif-item:hover {
+  background: var(--bg3, #1e2230);
+}
+
+/* Item não lido: destaque sutil */
+.notif-item.nao-lida {
+  background: rgba(79,142,247,.04);
+}
+
+.notif-item.nao-lida::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--accent, #4f8ef7);
+  border-radius: 0 2px 2px 0;
+}
+
+/* Ícone colorido por tipo */
+.notif-ico {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.notif-ico.tipo-login_func        { background: rgba(79,142,247,.15);  color: #4f8ef7; }
+.notif-ico.tipo-logout_func       { background: rgba(107,114,128,.15); color: #9aa3c0; }
+.notif-ico.tipo-presenca_entrada  { background: rgba(52,212,123,.15);  color: #34d47b; }
+.notif-ico.tipo-presenca_saida    { background: rgba(45,212,191,.15);  color: #2dd4bf; }
+.notif-ico.tipo-atrasado          { background: rgba(245,166,35,.15);  color: #f5a623; }
+.notif-ico.tipo-faltoso           { background: rgba(242,90,90,.15);   color: #f25a5a; }
+.notif-ico.tipo-novo_funcionario  { background: rgba(167,139,250,.15); color: #a78bfa; }
+.notif-ico.tipo-acao_relevante    { background: rgba(79,142,247,.12);  color: #4f8ef7; }
+
+/* Conteúdo do item */
+.notif-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notif-titulo {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text1, #e8ecf5);
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notif-msg {
+  font-size: 11px;
+  color: var(--text3, #6b7494);
+  margin-top: 2px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notif-tempo {
+  font-size: 10px;
+  color: var(--text3, #6b7494);
+  margin-top: 3px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Footer do dropdown */
+.notif-footer {
+  padding: 8px 14px;
+  border-top: 1px solid var(--border, #2a3045);
+  background: var(--bg3, #1e2230);
+  font-size: 11px;
+  color: var(--text3, #6b7494);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Estado vazio */
+.notif-empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--text3, #6b7494);
+  font-size: 12px;
+}
+
+.notif-empty i {
+  font-size: 24px;
+  margin-bottom: 8px;
+  display: block;
+  color: var(--border2, #353d55);
+}
+
+/* Loading */
+.notif-loading {
+  padding: 24px;
+  text-align: center;
+  color: var(--text3, #6b7494);
+}
+
+/* Responsivo: dropdown mais estreito em mobile */
+@media (max-width: 480px) {
+  .notif-dropdown {
+    width: calc(100vw - 24px);
+    right: -60px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SECÇÃO "SOBRE" — DASHBOARD DO FUNCIONÁRIO
+   ══════════════════════════════════════════════════════════════ */
+
+/* Card da equipa */
+.sobre-wrap {
+  padding: 4px 0;
+}
+
+.sobre-titulo {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text1, #e8ecf5);
+  margin-bottom: 4px;
+}
+
+.sobre-subtitulo {
+  font-size: 13px;
+  color: var(--text3, #6b7494);
+  margin-bottom: 24px;
+}
+
+/* Grid de membros */
+.sobre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.sobre-membro {
+  background: var(--bg3, #1e2230);
+  border: 1px solid var(--border, #2a3045);
+  border-radius: var(--r-md, 12px);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: border-color .18s, transform .18s;
+}
+
+.sobre-membro:hover {
+  border-color: var(--accent, #4f8ef7);
+  transform: translateY(-2px);
+}
+
+/* Lider: destaque especial */
+.sobre-membro.lider {
+  border-color: var(--accent, #4f8ef7);
+  background: linear-gradient(
+    135deg,
+    rgba(79,142,247,.08) 0%,
+    var(--bg3, #1e2230) 100%
+  );
+}
+
+/* Avatar com iniciais */
+.sobre-av {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--accent-bg, rgba(79,142,247,.12));
+  color: var(--accent, #4f8ef7);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+  border: 2px solid var(--border, #2a3045);
+}
+
+.sobre-membro.lider .sobre-av {
+  border-color: var(--accent, #4f8ef7);
+  background: rgba(79,142,247,.18);
+  width: 64px; height: 64px;
+  font-size: 22px;
+}
+
+/* Nome */
+.sobre-nome {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text1, #e8ecf5);
+  margin-bottom: 3px;
+}
+
+/* Tag de papel/função */
+.sobre-role {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--accent-bg, rgba(79,142,247,.12));
+  color: var(--accent, #4f8ef7);
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+
+.sobre-role.role-lider {
+  background: rgba(245,166,35,.12);
+  color: var(--amber, #f5a623);
+}
+
+.sobre-role.role-coord {
+  background: rgba(167,139,250,.12);
+  color: var(--purple, #a78bfa);
+}
+
+.sobre-role.role-frontend {
+  background: rgba(52,212,123,.12);
+  color: var(--green, #34d47b);
+}
+
+/* Descrição */
+.sobre-desc {
+  font-size: 11px;
+  color: var(--text3, #6b7494);
+  line-height: 1.5;
+}
+
+/* Bloco de info do projecto */
+.sobre-projeto {
+  background: var(--bg3, #1e2230);
+  border: 1px solid var(--border, #2a3045);
+  border-radius: var(--r-md, 12px);
+  padding: 16px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.sobre-projeto-ico {
+  width: 40px; height: 40px;
+  border-radius: var(--r-sm, 8px);
+  background: var(--accent-bg, rgba(79,142,247,.12));
+  color: var(--accent, #4f8ef7);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.sobre-projeto-info h4 {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text1, #e8ecf5);
+}
+
+.sobre-projeto-info p {
+  font-size: 12px;
+  color: var(--text3, #6b7494);
+  line-height: 1.5;
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+  .sobre-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  .sobre-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LOGOUT DA TOPBAR ADMIN
+   ══════════════════════════════════════════════════════════════ */
+
+/* Herda tudo de .topbar-btn; apenas adiciona cor de perigo no hover */
+.topbar-logout:hover {
+  color: var(--red, #f25a5a) !important;
+  background: rgba(242, 90, 90, .10) !important;
+}

@@ -1,0 +1,3 @@
+# Negar acesso web directo ao directório de sessões
+# As sessões são ficheiros internos do PHP — nunca devem ser acessíveis via HTTP
+Deny from all

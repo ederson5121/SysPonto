@@ -1,0 +1,18 @@
+# SysPonto — ficheiros que nunca devem ir para o controlo de versões
+
+# Sessões PHP (dados sensíveis, geridos por core/session.php)
+/sessions/sess_*
+/sessions/*.sess
+
+# Fotos de funcionários enviadas pelos utilizadores (dados pessoais)
+/uploads/fotos/*
+!/uploads/fotos/.gitkeep
+
+# Variáveis de ambiente locais (se algum dia existir um .env)
+.env
+.env.local
+
+# Ficheiros de sistema operativo / editor
+.DS_Store
+Thumbs.db
+*.swp

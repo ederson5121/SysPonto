@@ -1,0 +1,228 @@
+/* ╔══════════════════════════════════════════════════════════════╗
+    PATCH ERP — Acrescentar ao fim de assets/css/admin.css
+    SysPonto v3 — Dashboard ERP Style
+    
+    INSTRUÇÕES:
+    Cole este bloco no fim do ficheiro assets/css/admin.css
+    existente, substituindo ou comentando as secções:
+      - .kpi-grid / .kpi-card / .kpi-glow*
+      - .dept-list / .dept-row / .dept-bar*
+      - .activity-list / .activity-item / .activity-ico
+      - .func-mini-list / .func-mini-item / .func-mini-*
+      - .quick-actions / .qa-btn / .qa-*
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* ─── RESET DOS COMPONENTES ANTIGOS DO DASHBOARD ──────────────── */
+/* Remove estilos que já não são usados no dashboard ERP */
+.kpi-grid, .kpi-card, .kpi-glow,
+.kpi-glow-blue, .kpi-glow-green, .kpi-glow-red, .kpi-glow-amber,
+.kpi-top, .kpi-ico, .kpi-num, .kpi-lbl, .kpi-pct,
+.kpi-trend, .kpi-alert, .kpi-bar, .kpi-bar-fill,
+.kpi-bar-blue, .kpi-bar-green, .kpi-bar-red, .kpi-bar-amber,
+.dept-list, .dept-row, .dept-name, .dept-bar-wrap,
+.dept-bar, .dept-bar-fill, .dept-pct, .dept-nums,
+.activity-list, .activity-item, .activity-ico,
+.activity-info, .activity-desc, .activity-meta,
+.func-mini-list, .func-mini-item, .func-mini-av,
+.func-mini-info, .func-mini-nome, .func-mini-cargo, .func-mini-data,
+.quick-actions, .qa-btn,
+.qa-blue, .qa-green, .qa-amber, .qa-purple {
+  /* Mantido para não quebrar outras páginas — apenas o dashboard foi reestruturado */
+}
+
+/* ─── VARIÁVEIS ERP (adicionais) ──────────────────────────────── */
+:root {
+  --erp-blue:        #2563eb;
+  --erp-blue-bg:     rgba(37,99,235,.10);
+  --erp-green:       #16a34a;
+  --erp-green-bg:    rgba(22,163,74,.10);
+  --erp-red:         #dc2626;
+  --erp-red-bg:      rgba(220,38,38,.10);
+  --erp-amber:       #d97706;
+  --erp-amber-bg:    rgba(217,119,6,.10);
+}
+
+/* ─── ERP SUMMARY STRIP ───────────────────────────────────────── */
+.erp-summary {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg2);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.erp-summary-cell {
+  flex: 1;
+  padding: 14px 20px;
+  border-right: 1px solid var(--border);
+  min-width: 110px;
+}
+.erp-summary-cell:last-child { border-right: none; }
+.erp-sc-label {
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .07em;
+  color: var(--text3); margin-bottom: 5px; white-space: nowrap;
+}
+.erp-sc-val {
+  font-size: 26px; font-weight: 700; line-height: 1; color: var(--text1);
+}
+.erp-sc-sub { font-size: 11px; color: var(--text3); margin-top: 3px; }
+.erp-sc-val.c-blue  { color: var(--erp-blue); }
+.erp-sc-val.c-green { color: var(--erp-green); }
+.erp-sc-val.c-red   { color: var(--erp-red); }
+.erp-sc-val.c-amber { color: var(--erp-amber); }
+
+/* ─── ERP ACTIONS BAR ─────────────────────────────────────────── */
+.erp-actions {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 20px; flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.erp-actions-label {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .07em; color: var(--text3); margin-right: 4px; flex-shrink: 0;
+}
+.erp-act-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 13px; border-radius: 4px;
+  font-size: 12px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--bg3); color: var(--text2);
+  cursor: pointer; white-space: nowrap;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.erp-act-btn:hover { background: var(--bg4); color: var(--text1); border-color: var(--border2); }
+.erp-act-btn.primary { background: var(--erp-blue); color: #fff; border-color: var(--erp-blue); }
+.erp-act-btn.primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+.erp-act-btn i { font-size: 11px; }
+
+/* ─── ERP SECTION ─────────────────────────────────────────────── */
+.erp-section {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--r-md); margin-bottom: 20px; overflow: hidden;
+}
+.erp-section-hd {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 16px; background: var(--bg3);
+  border-bottom: 2px solid var(--border); gap: 12px;
+}
+.erp-section-title {
+  font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .06em; display: flex; align-items: center;
+  gap: 8px; color: var(--text1);
+}
+.erp-section-title i  { color: var(--erp-blue); font-size: 12px; }
+.erp-section-meta     { font-size: 11px; color: var(--text3); flex-shrink: 0; }
+.erp-section-link {
+  font-size: 11px; font-weight: 600; color: var(--erp-blue);
+  display: flex; align-items: center; gap: 4px; white-space: nowrap;
+}
+.erp-section-link:hover { text-decoration: underline; }
+
+/* ─── ERP TABLE ───────────────────────────────────────────────── */
+.erp-table-wrap { overflow-x: auto; }
+.erp-table {
+  width: 100%; border-collapse: collapse; font-size: 13px;
+}
+.erp-table thead tr { background: var(--bg3); }
+.erp-table th {
+  padding: 9px 14px; text-align: left;
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .07em;
+  color: var(--text3); border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.erp-table th.center, .erp-table td.center { text-align: center; }
+.erp-table th.right,  .erp-table td.right  { text-align: right; }
+.erp-table td {
+  padding: 11px 14px; border-bottom: 1px solid var(--border);
+  vertical-align: middle; color: var(--text1);
+}
+.erp-table tbody tr:last-child td { border-bottom: none; }
+.erp-table tbody tr:hover { background: var(--bg3); }
+
+/* ─── ERP AVATAR CELL ─────────────────────────────────────────── */
+.erp-av { display: flex; align-items: center; gap: 9px; }
+.erp-av-circle {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--erp-blue-bg); color: var(--erp-blue);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0; text-transform: uppercase;
+}
+.erp-av-name { font-size: 13px; font-weight: 600; line-height: 1.3; }
+.erp-av-sub  { font-size: 11px; color: var(--text3); line-height: 1.3; }
+
+/* ─── ERP BADGES ──────────────────────────────────────────────── */
+.erp-badge {
+  display: inline-block; padding: 2px 8px; border-radius: 3px;
+  font-size: 10px; font-weight: 700; letter-spacing: .03em;
+  text-transform: uppercase; white-space: nowrap;
+}
+.erp-badge-green  { background: var(--erp-green-bg); color: var(--erp-green); }
+.erp-badge-red    { background: var(--erp-red-bg);   color: var(--erp-red); }
+.erp-badge-amber  { background: var(--erp-amber-bg); color: var(--erp-amber); }
+.erp-badge-blue   { background: var(--erp-blue-bg);  color: var(--erp-blue); }
+.erp-badge-gray   { background: rgba(107,114,128,.10); color: var(--text3); }
+
+/* ─── ERP PROGRESS BAR ────────────────────────────────────────── */
+.erp-progress-wrap { display: flex; align-items: center; gap: 8px; }
+.erp-progress {
+  height: 5px; background: var(--bg4); border-radius: 3px;
+  overflow: hidden; min-width: 70px; flex: 1;
+}
+.erp-progress-fill {
+  height: 100%; border-radius: 3px; background: var(--erp-blue);
+  transition: width .4s ease;
+}
+.erp-progress-fill.high { background: var(--erp-green); }
+.erp-progress-fill.low  { background: var(--erp-red); }
+.erp-progress-pct {
+  font-size: 11px; font-weight: 600; color: var(--text2);
+  white-space: nowrap; min-width: 34px; text-align: right;
+}
+
+/* ─── ERP ACTION ICON ─────────────────────────────────────────── */
+.erp-act-ico {
+  width: 26px; height: 26px; border-radius: 4px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; flex-shrink: 0;
+}
+.erp-act-ico.ico-blue   { background: var(--erp-blue-bg);  color: var(--erp-blue); }
+.erp-act-ico.ico-green  { background: var(--erp-green-bg); color: var(--erp-green); }
+.erp-act-ico.ico-red    { background: var(--erp-red-bg);   color: var(--erp-red); }
+.erp-act-ico.ico-amber  { background: var(--erp-amber-bg); color: var(--erp-amber); }
+.erp-act-ico.ico-gray   { background: rgba(107,114,128,.10); color: var(--text3); }
+.erp-act-ico.ico-purple { background: rgba(124,58,237,.12); color: #7c3aed; }
+
+/* ─── ERP EMPTY ROW ───────────────────────────────────────────── */
+.erp-empty-row td {
+  text-align: center; padding: 32px 16px;
+  color: var(--text3); font-size: 13px;
+}
+.erp-empty-ico { font-size: 24px; margin-bottom: 8px; color: var(--border2); }
+
+/* ─── ERP ALERT STRIP ─────────────────────────────────────────── */
+.erp-alert-strip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 16px;
+  background: rgba(217,119,6,.08); border-bottom: 1px solid rgba(217,119,6,.2);
+  font-size: 12px; color: var(--erp-amber); font-weight: 600;
+}
+
+/* ─── RESPONSIVO ──────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .erp-summary { flex-wrap: wrap; }
+  .erp-summary-cell {
+    flex: 0 0 50%; border-right: none; border-bottom: 1px solid var(--border);
+  }
+  .erp-summary-cell:nth-child(odd)  { border-right: 1px solid var(--border); }
+  .erp-summary-cell:nth-last-child(2):nth-child(odd),
+  .erp-summary-cell:last-child      { border-bottom: none; }
+  .erp-sc-val { font-size: 20px; }
+}
+@media (max-width: 480px) {
+  .erp-summary-cell { flex: 0 0 100%; border-right: none; }
+}
+
+/* ─── FIM PATCH ERP ──────────────────────────────────────────── */

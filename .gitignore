@@ -1,0 +1,35 @@
+# Configurações locais e segredos
+.env
+.env.*
+!.env.example
+config.local.php
+
+# PHP
+/vendor/
+/composer.phar
+
+# Sessões e ficheiros temporários
+/sessions/
+/tmp/
+/temp/
+*.log
+
+# Ficheiros do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+
+# Backups
+*.bak
+*.old
+*.backup
+
+# Ficheiros temporários
+*.tmp
+*.swp
+sysponto_final/SysPonto_Final.zip
+SysPonto_Final.zip

@@ -1,0 +1,449 @@
+/* ╔══════════════════════════════════════════════════════════════╗
+    assets/css/login.css — Página de Login Unificada
+    SysPonto v3 — Admin + Funcionário
+    Dark mode padrão, compatível com light mode via [data-theme]
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* ── TOKENS ──────────────────────────────────────────────────── */
+:root {
+  --bg1:        #0f1117;
+  --bg2:        #161922;
+  --bg3:        #1e2230;
+  --border:     #2a3045;
+  --text1:      #e8ecf5;
+  --text2:      #9aa3c0;
+  --text3:      #6b7494;
+  --accent:     #4f8ef7;
+  --accent-bg:  rgba(79,142,247,.13);
+  --green:      #34d47b;
+  --green-bg:   rgba(52,212,123,.13);
+  --red:        #f25a5a;
+  --red-bg:     rgba(242,90,90,.13);
+  --amber:      #f5a623;
+  --r-sm:       8px;
+  --r-md:       12px;
+  --r-lg:       16px;
+  --r-xl:       22px;
+  --tr:         .18s ease;
+  --shadow-md:  0 4px 24px rgba(0,0,0,.45);
+  --shadow-lg:  0 8px 48px rgba(0,0,0,.55);
+}
+
+[data-theme="light"] {
+  --bg1:       #f0f4fb;
+  --bg2:       #ffffff;
+  --bg3:       #f5f7fc;
+  --border:    #dce3f0;
+  --text1:     #1a2340;
+  --text2:     #4a5578;
+  --text3:     #8a96b5;
+  --shadow-md: 0 4px 24px rgba(0,0,0,.10);
+  --shadow-lg: 0 8px 48px rgba(0,0,0,.15);
+}
+
+/* ── RESET ────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg1);
+  color: var(--text1);
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font: inherit; }
+
+/* ── LAYOUT GERAL ─────────────────────────────────────────────── */
+/* Dois painéis lado a lado: esquerdo (branding) + direito (form) */
+.login-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100dvh;
+}
+
+/* ── PAINEL ESQUERDO — BRANDING ───────────────────────────────── */
+.login-brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+  overflow: hidden;
+
+  /* Gradiente admin — azul profundo */
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(79,142,247,.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(167,139,250,.18) 0%, transparent 55%),
+    linear-gradient(135deg, #0d1420 0%, #111827 100%);
+}
+
+/* Variante funcionário — tons verdes */
+.func-brand {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(52,212,123,.20) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(45,212,191,.15) 0%, transparent 55%),
+    linear-gradient(135deg, #0a1a15 0%, #0f1e18 100%);
+}
+
+/* Padrão de grid decorativo no fundo */
+.brand-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(79,142,247,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,142,247,.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+.func-brand .brand-pattern {
+  background-image:
+    linear-gradient(rgba(52,212,123,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52,212,123,.04) 1px, transparent 1px);
+}
+
+.brand-content {
+  position: relative;
+  z-index: 1;
+  max-width: 400px;
+  width: 100%;
+}
+
+/* Logo */
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 48px;
+}
+
+.brand-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--accent-bg);
+  border: 1px solid rgba(79,142,247,.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--accent);
+  backdrop-filter: blur(8px);
+  flex-shrink: 0;
+}
+
+.func-brand .brand-icon {
+  background: var(--green-bg);
+  border-color: rgba(52,212,123,.3);
+  color: var(--green);
+}
+
+.brand-name strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -.01em;
+}
+.brand-name span {
+  font-size: 12px;
+  color: rgba(255,255,255,.45);
+}
+
+/* Tagline */
+.brand-tagline {
+  margin-bottom: 36px;
+}
+.brand-tagline h1 {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+  letter-spacing: -.02em;
+  margin-bottom: 12px;
+}
+.brand-tagline h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.func-brand .brand-tagline h1 em {
+  color: var(--green);
+}
+.brand-tagline p {
+  font-size: 14px;
+  color: rgba(255,255,255,.5);
+  line-height: 1.6;
+}
+
+/* Features */
+.brand-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.feat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255,255,255,.6);
+}
+.feat i {
+  font-size: 14px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.func-brand .feat i { color: var(--green); }
+
+/* ── PAINEL DIREITO — FORMULÁRIO ──────────────────────────────── */
+.login-form-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  background: var(--bg1);
+  position: relative;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 36px 32px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Cabeçalho do card */
+.login-hd {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.login-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+.admin-av {
+  background: var(--accent-bg);
+  border: 1px solid rgba(79,142,247,.25);
+  color: var(--accent);
+}
+.func-av {
+  background: var(--green-bg);
+  border: 1px solid rgba(52,212,123,.25);
+  color: var(--green);
+}
+
+.login-hd h2 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  margin-bottom: 6px;
+}
+.login-hd p {
+  font-size: 13px;
+  color: var(--text3);
+}
+
+/* ── ALERTAS ──────────────────────────────────────────────────── */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  font-size: 13px;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+.alert i { margin-top: 1px; flex-shrink: 0; }
+.alert-error   { background: var(--red-bg);   border: 1px solid rgba(242,90,90,.25);   color: var(--red); }
+.alert-success { background: var(--green-bg); border: 1px solid rgba(52,212,123,.25);  color: var(--green); }
+.alert-info    { background: var(--accent-bg);border: 1px solid rgba(79,142,247,.25);  color: var(--accent); }
+
+/* ── CAMPOS DO FORMULÁRIO ─────────────────────────────────────── */
+form { display: flex; flex-direction: column; gap: 18px; }
+
+.field { display: flex; flex-direction: column; gap: 7px; }
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.field label i { color: var(--text3); font-size: 11px; }
+
+.field input {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--text1);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--tr), box-shadow var(--tr), background var(--tr);
+}
+.field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+  background: var(--bg2);
+}
+.field input::placeholder { color: var(--text3); }
+
+/* Campo com botão de mostrar/ocultar senha */
+.pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.pass-wrap input { padding-right: 42px; }
+.pass-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3);
+  padding: 4px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: color var(--tr);
+}
+.pass-toggle:hover { color: var(--text1); }
+.pass-toggle i { font-size: 14px; }
+
+/* ── BOTÃO PRINCIPAL ──────────────────────────────────────────── */
+.btn-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  transition: filter var(--tr), transform var(--tr), box-shadow var(--tr);
+  margin-top: 4px;
+}
+.btn-login:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(79,142,247,.4);
+}
+.btn-login:active { transform: translateY(0); }
+
+/* Botão variante funcionário */
+.func-btn {
+  background: var(--green);
+}
+.func-btn:hover {
+  box-shadow: 0 4px 16px rgba(52,212,123,.4);
+}
+
+/* ── RODAPÉ DO CARD ───────────────────────────────────────────── */
+.login-footer {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.link-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--text3);
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  transition: background var(--tr), color var(--tr);
+}
+.link-switch:hover {
+  background: var(--bg3);
+  color: var(--text1);
+}
+.link-switch i { font-size: 12px; }
+
+/* ── RODAPÉ DA PÁGINA ─────────────────────────────────────────── */
+.login-page-foot {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  gap: 16px;
+  font-size: 11px;
+  color: var(--text3);
+}
+
+/* ── RESPONSIVIDADE ───────────────────────────────────────────── */
+
+/* Tablet: esconder painel esquerdo */
+@media (max-width: 900px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+  .login-brand {
+    display: none;
+  }
+  .login-form-wrap {
+    padding: 32px 20px;
+    min-height: 100dvh;
+    justify-content: center;
+  }
+  .login-card {
+    padding: 28px 22px;
+    max-width: 100%;
+  }
+}
+
+/* Mobile pequeno */
+@media (max-width: 400px) {
+  .login-card {
+    padding: 24px 18px;
+    border-radius: var(--r-lg);
+  }
+  .login-hd h2 { font-size: 18px; }
+  .btn-login { padding: 12px; font-size: 13px; }
+}
+
+/* ── ANIMAÇÃO DE ENTRADA ──────────────────────────────────────── */
+.login-card {
+  animation: loginFadeIn .35s ease;
+}
+@keyframes loginFadeIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── EFEITO RIPPLE NO BOTÃO ───────────────────────────────────── */
+.btn-login {
+  position: relative;
+  overflow: hidden;
+}
+.btn-login::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,.12);
+  opacity: 0;
+  transition: opacity .2s;
+}
+.btn-login:active::after { opacity: 1; }
