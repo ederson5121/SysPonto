@@ -156,7 +156,7 @@ define('HORA_AUSENCIA', '09:00');  // Após esta hora sem registo → "Ausente"
 | Admin | `admin@escola.ao` | `Admin@2025` |
 | Funcionário demo | `ana.silva@escola.ao` | `Func@2025` |
 
-> ⚠️ **Altere ambas as palavras-passe após o primeiro login.**
+> **!!! Altere ambas as palavras-passe após o primeiro login.**
 
 ---
 
