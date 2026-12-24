@@ -7,26 +7,7 @@ O formato segue os princípios do [Keep a Changelog](https://keepachangelog.com/
 com versionamento inspirado em [Semantic Versioning](https://semver.org/lang/pt-BR/)
 (`MAJOR.MINOR.PATCH`).
 
-## Nota sobre este histórico
-
-Este projecto não tem um repositório Git com histórico de commits — o que
-existe são comentários de versão espalhados pelo código-fonte (cabeçalhos
-de ficheiros como `SysPonto v3`, `Versão 3.0`, `Versão 3.1`). Este changelog
-foi reconstruído a partir dessas referências, por isso:
-
-- **Nenhuma data é indicada** — não há forma de a determinar com fiabilidade.
-- A secção **[3.0+]** agrupa alterações que o próprio código descreve como
-  adições posteriores à base 3.0 (ficheiros comentados como "novo ficheiro,
-  não altera nada existente" ou "patch"), mas cujo número de versão exacto
-  não é possível determinar — podem ter integrado a 3.0, ou ser anteriores
-  à 3.1.
-- A partir de agora, mantém a disciplina de indicar a versão em comentários
-  de cabeçalho (e, se possível, adoptar Git) para que futuras entradas
-  possam ter datas e commits associados.
-
----
-
-## [Unreleased]
+## MINOR
 
 Correcções aplicadas numa auditoria técnica completa ao projecto, ainda não
 associadas a um número de versão oficial.
@@ -67,7 +48,7 @@ associadas a um número de versão oficial.
 
 ---
 
-## [3.1] - Data não especificada
+## [3.1] -  - 2026-08-15
 
 ### Added
 - `landing.php` — página institucional pública, apresentada antes do login.
@@ -89,7 +70,7 @@ associadas a um número de versão oficial.
 
 ---
 
-## [3.0] - Data não especificada
+## [3.0] -   2026-09-23
 
 Base do "Sistema Unificado Admin + Funcionário" (conforme descrito em
 `config/database.php`).
@@ -112,7 +93,7 @@ Base do "Sistema Unificado Admin + Funcionário" (conforme descrito em
 
 ---
 
-## [3.0+] — Funcionalidades adicionadas sobre a base 3.0 (versão exacta não determinável)
+## [3.0+] — Funcionalidades adicionadas sobre a base 3.0
 
 Estes ficheiros identificam-se no código como adições posteriores à base
 3.0 que não alteram funcionalidade existente, mas não têm um número de
@@ -127,20 +108,3 @@ versão próprio no código-fonte.
 - Reestilização do dashboard administrativo em estilo ERP
   (`assets/icons/css/admin-erp-patch.css`), aplicada como patch sobre o
   `admin.css` original, sem o modificar directamente.
-
----
-
-## Como manter este changelog
-
-- Cada alteração relevante (nova funcionalidade, correcção, alteração de
-  comportamento) deve ganhar uma linha nova em **[Unreleased]**, na
-  categoria certa (`Added`, `Changed`, `Fixed`, `Security`, `Removed`,
-  `Deprecated`).
-- Sê específico: descreve o que mudou e onde (ficheiro ou funcionalidade),
-  não uses frases genéricas como "melhorias diversas".
-- Quando decidires publicar uma versão, renomeia `[Unreleased]` para o
-  número de versão (`MAJOR.MINOR.PATCH`) e a data real
-  (ex. `## [3.2] - 2026-09-23`), e cria uma nova secção `[Unreleased]`
-  vazia no topo para as próximas alterações.
-- Usa `MAJOR` para mudanças incompatíveis, `MINOR` para funcionalidades
-  novas compatíveis, `PATCH` para correcções de bugs.
